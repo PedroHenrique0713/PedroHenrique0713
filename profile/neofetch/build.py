@@ -21,8 +21,11 @@ HERE = Path(__file__).parent
 LOGIN = os.environ.get("GH_LOGIN", "PedroHenrique0713")
 TOKEN = os.environ["GH_TOKEN"]
 # PRs to these owners are day-job or personal work, not upstream open source.
-OWN_OWNERS = [LOGIN, "SOLABS-ORG", "starhash-ai", "Starhash-LTDA"]
-OWNER_NAMES = {"supabase": "Supabase", "questdb": "QuestDB", "calcom": "Cal.com", "Infisical": "Infisical"}
+# revive360 is the owner's own org: he merges his own PRs there.
+OWN_OWNERS = [LOGIN, "SOLABS-ORG", "starhash-ai", "Starhash-LTDA", "nucleo-de-performance-ndp", "revive360"]
+OWNER_NAMES = {"supabase": "Supabase", "questdb": "QuestDB", "kestra-io": "Kestra",
+               "calcom": "Cal.com", "Infisical": "Infisical"}
+MAINTAINED = "revive360/tube360"
 # A commit this big is a lockfile, a vendored library or generated code, not writing.
 MAX_COMMIT_LINES = 5000
 WIDTH = 58  # information beside the Fedora logo, in monospace characters
@@ -132,6 +135,24 @@ def search_prs(state):
         cursor = page["pageInfo"]["endCursor"]
 
 
+def maintained():
+    """Stars and release downloads of the project the owner maintains."""
+    def rest(path):
+        req = urllib.request.Request(f"https://api.github.com/{path}",
+                                     headers={"Authorization": f"bearer {TOKEN}",
+                                              "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            return json.load(resp)
+    stars = rest(f"repos/{MAINTAINED}")["stargazers_count"]
+    downloads, page = 0, 1
+    while True:
+        releases = rest(f"repos/{MAINTAINED}/releases?per_page=100&page={page}")
+        downloads += sum(a["download_count"] for r in releases for a in r["assets"])
+        if len(releases) < 100:
+            return stars, downloads
+        page += 1
+
+
 def lines_of_code(author_id):
     """Sum additions/deletions of the author's commits on every default branch.
 
@@ -188,7 +209,10 @@ def fetch(today):
         by_owner[owner] = by_owner.get(owner, 0) + 1
     latest = max(merged, key=lambda pr: pr["mergedAt"]) if merged else None
     commits, added, deleted = lines_of_code(user["id"])
+    stars, downloads = maintained()
     return {
+        "stars": stars,
+        "downloads": downloads,
         "repos": user["repositories"]["totalCount"],
         "contributed": user["repositoriesContributedTo"]["totalCount"],
         "contributions": calendar["totalContributions"],
@@ -234,7 +258,7 @@ def num(n):
 
 
 def lines(d):
-    owners = ", ".join(f"{OWNER_NAMES.get(o, o)}: {n}" for o, n in d["merged_by_owner"])
+    owners = ", ".join(f"{OWNER_NAMES.get(o, o)} {n}" for o, n in d["merged_by_owner"])
     latest = d["latest"]
     latest_text = (f"{latest['repository']['owner']['login']}/{latest['repository']['name']}"
                    f"#{latest['number']} · {latest['mergedAt'][:10]}" if latest else "none yet")
@@ -244,23 +268,26 @@ def lines(d):
         [("Pedro Henrique", "txt")],
         kv("OS", "Fedora Linux 44"),
         kv("Role", "AI Engineer · marketing → data → code"),
-        kv("Work", "Solabs · AI Lab"),
+        kv("Work", "Starhash · Núcleo · Solabs"),
         kv("Editor", "VS Code + Claude Code"),
         kv("Memory", "brain-template · one vault for every AI CLI"),
         blank(),
-        kv("Languages", "TypeScript, Python, SQL, Dart"),
+        kv("Languages", "TypeScript, Python, SQL, C++, Dart"),
         kv("Spoken", "Portuguese, English"),
-        kv("Automation", "n8n, Make, Supabase, Postgres"),
-        kv("Applications", "React, Next.js, Flutter, FastAPI"),
+        kv("Backend", "FastAPI, Node.js, Postgres, MongoDB"),
+        kv("Frontend", "React, Next.js, Flutter"),
         kv("AI", "Claude, OpenRouter, Gemini, Groq"),
         section("In production"),
         kv("Agents", "AI SDRs on WhatsApp + IG, 300+ leads/day"),
         kv("Tracking", "Meta CAPI + Google Ads offline conversions"),
         kv("CRM", "multi-tenant SaaS, RLS, 20 active clients"),
+        kv("Kostria", "AI cost per project · kostria.com.br"),
         section("Open Source"),
         kv("Merged", f"{num(d['merged'])} PRs · {owners}"),
         kv("In review", f"{d['open']} PRs across {d['open_repos']} repos"),
         kv("Latest merge", latest_text),
+        kv("Maintainer", "revive360 · open Xbox 360 homebrew org"),
+        kv("Tube360", f"{num(d['stars'])} stars · {num(d['downloads'])} downloads · C++"),
         section("GitHub · last 52 weeks of contributions"),
         kv("Repositories", f"{num(d['repos'])} own · {num(d['contributed'])} contributed to"),
         kv("Commits", num(d["commits"])),
