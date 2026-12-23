@@ -2,7 +2,7 @@
 
 I'm a software and AI engineer in Brazil (UTC-3). I build products end to end, from the Postgres schema to the screen people use, and I stay to run them.
 
-- **In production today:** AI agents that qualify leads and book meetings on WhatsApp and Instagram, plus the logins and ad integrations of [Starhash](https://starhash.ai), a platform that licenses creators' likeness for generative AI.
+- **In production today:** AI agents that qualify leads and book meetings on WhatsApp and Instagram (300+ leads a day across clients at peak), plus the logins and ad integrations of [Starhash](https://starhash.ai), a platform that licenses creators' likeness for generative AI.
 - **Built alone:** a multi-tenant CRM with 20 client companies kept apart by row-level security, 862 commits.
 - **Merged upstream:** Supabase, Kestra, QuestDB, psycopg, dbt-duckdb and mcp-go.
 
