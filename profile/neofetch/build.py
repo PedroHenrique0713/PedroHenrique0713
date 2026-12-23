@@ -23,7 +23,8 @@ TOKEN = os.environ["GH_TOKEN"]
 # PRs to these owners are day-job or personal work, not upstream open source.
 # revive360 is the owner's own org: he merges his own PRs there.
 OWN_OWNERS = [LOGIN, "SOLABS-ORG", "starhash-ai", "Starhash-LTDA", "nucleo-de-performance-ndp", "revive360"]
-OWNER_NAMES = {"supabase": "Supabase", "questdb": "QuestDB", "kestra-io": "Kestra",
+OWNER_NAMES = {"supabase": "Supabase", "questdb": "QuestDB", "kestra-io": "Kestra", "duckdb": "dbt-duckdb",
+               "mark3labs": "mcp-go",
                "calcom": "Cal.com", "Infisical": "Infisical"}
 MAINTAINED = "revive360/tube360"
 # A commit this big is a lockfile, a vendored library or generated code, not writing.
@@ -267,7 +268,7 @@ def lines(d):
         blank(),
         [("Pedro Henrique", "txt")],
         kv("OS", "Fedora Linux 44"),
-        kv("Role", "AI Engineer · marketing → data → code"),
+        kv("Role", "Software and AI engineer, end to end"),
         kv("Work", "Starhash · Núcleo · Solabs"),
         kv("Editor", "VS Code + Claude Code"),
         kv("Memory", "brain-template · one vault for every AI CLI"),
@@ -278,7 +279,7 @@ def lines(d):
         kv("Frontend", "React, Next.js, Flutter"),
         kv("AI", "Claude, OpenRouter, Gemini, Groq"),
         section("In production"),
-        kv("Agents", "AI SDRs on WhatsApp + IG, 300+ leads/day"),
+        kv("Agents", "AI SDRs on WhatsApp + Instagram"),
         kv("Tracking", "Meta CAPI + Google Ads offline conversions"),
         kv("CRM", "multi-tenant SaaS, RLS, 20 active clients"),
         kv("Kostria", "AI cost per project · kostria.com.br"),
@@ -286,16 +287,12 @@ def lines(d):
         kv("Merged", f"{num(d['merged'])} PRs · {owners}"),
         kv("In review", f"{d['open']} PRs across {d['open_repos']} repos"),
         kv("Latest merge", latest_text),
-        kv("Maintainer", "revive360 · open Xbox 360 homebrew org"),
+        kv("Maintainer", "revive360 · Xbox 360 homebrew org"),
         kv("Tube360", f"{num(d['stars'])} stars · {num(d['downloads'])} downloads · C++"),
         section("GitHub · last 52 weeks of contributions"),
         kv("Repositories", f"{num(d['repos'])} own · {num(d['contributed'])} contributed to"),
-        kv("Commits", num(d["commits"])),
         kv("Contributions", num(d["contributions"])),
         "SPARK",
-        kv("Lines of code", [(num(d["loc_add"] - d["loc_del"]), "val"), (" (", "dim"),
-                                       (num(d["loc_add"]) + "++", "add"), (", ", "dim"),
-                                       (num(d["loc_del"]) + "--", "del"), (")", "dim")]),
         section("Contact"),
         kv("Email", "pluspedrohenrique@gmail.com"),
         kv("LinkedIn", "in/pedrohenriquequadro"),
