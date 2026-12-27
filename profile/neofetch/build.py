@@ -25,6 +25,7 @@ TOKEN = os.environ["GH_TOKEN"]
 OWN_OWNERS = [LOGIN, "SOLABS-ORG", "starhash-ai", "Starhash-LTDA", "nucleo-de-performance-ndp", "revive360"]
 OWNER_NAMES = {"supabase": "Supabase", "questdb": "QuestDB", "kestra-io": "Kestra", "duckdb": "dbt-duckdb",
                "mark3labs": "mcp-go",
+               "Automattic": "Mongoose", "automattic": "Mongoose", "porsager": "postgres.js",
                "calcom": "Cal.com", "Infisical": "Infisical"}
 MAINTAINED = "revive360/tube360"
 # A commit this big is a lockfile, a vendored library or generated code, not writing.
