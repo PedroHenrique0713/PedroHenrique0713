@@ -4,7 +4,7 @@ I'm a software and AI engineer in Brazil (UTC-3). I build products end to end, f
 
 - **In production today:** AI agents that qualify leads and book meetings on WhatsApp and Instagram (300+ leads a day across clients at peak), plus the logins and ad integrations of [Starhash](https://starhash.ai), a platform that licenses creators' likeness for generative AI.
 - **Built alone:** a multi-tenant CRM with 20 client companies kept apart by row-level security, 862 commits.
-- **Merged upstream:** Supabase, Kestra, QuestDB, psycopg, dbt-duckdb and mcp-go.
+- **Merged upstream:** Supabase, Kestra, better-auth, Mongoose, QuestDB, mcp-go, postgres.js and psycopg.
 
 [Portfolio](https://dev.pedroquadro.com) · [LinkedIn](https://www.linkedin.com/in/pedrohenriquequadro) · [Email](mailto:pluspedrohenrique@gmail.com)
 
