@@ -4,7 +4,7 @@ I'm a software and AI engineer in Brazil (UTC-3). I build products end to end, f
 
 - **In production today:** AI agents that qualify leads and book meetings on WhatsApp and Instagram (300+ leads a day across clients at peak), plus the logins and ad integrations of [Starhash](https://starhash.ai), a platform that licenses creators' likeness for generative AI.
 - **Built alone:** a multi-tenant CRM with 20 client companies kept apart by row-level security, 862 commits.
-- **Merged upstream:** Supabase, Kestra, better-auth, Mongoose, QuestDB, mcp-go, postgres.js and psycopg.
+- **Merged upstream:** Supabase, Mongoose, Kestra, Hono, better-auth, QuestDB, mcp-go, postgres.js and psycopg.
 
 [Portfolio](https://dev.pedroquadro.com) · [LinkedIn](https://www.linkedin.com/in/pedrohenriquequadro) · [Email](mailto:pluspedrohenrique@gmail.com)
 
@@ -21,9 +21,9 @@ I'm a software and AI engineer in Brazil (UTC-3). I build products end to end, f
 
 **Supabase: a channel name with an accent corrupted the message.** One side counted characters and the other counted bytes, so everything worked in plain English and broke on `ã` or an emoji, with no error. [Merged](https://github.com/supabase/supabase-js/pull/2516) with a test that fails without the fix.
 
-**psycopg: a NULL that Python refused to read.** Postgres writes a composite with a single NULL field as `()`, the same text as a composite with no fields. I [fixed the loader](https://github.com/psycopg/psycopg/pull/1589) that knows how many fields to expect and left alone the one that can't know.
+**Mongoose: a typo could empty a whole list.** With `strictQuery` on, Mongoose dropped field names it didn't know from a `$pull` condition. `{ skuu: 'a' }` became `{}`, which matches everything, so every item was removed with no error. Now [the condition stays as written](https://github.com/Automattic/mongoose/pull/16945) and a typo matches nothing. Merged the same day.
 
-**dbt-duckdb: the stored table didn't match the view.** Plugins read the CSV back without the model's null and quote options, so a value could stop being NULL or split at a comma. [Merged](https://github.com/duckdb/dbt-duckdb/pull/1054), with the cases that still differ written down.
+**psycopg: a NULL that Python refused to read.** Postgres writes a composite with a single NULL field as `()`, the same text as a composite with no fields. I [fixed the loader](https://github.com/psycopg/psycopg/pull/1589) that knows how many fields to expect and left alone the one that can't know.
 
 [Everything merged](https://github.com/search?q=author%3APedroHenrique0713+is%3Apr+is%3Amerged+-user%3APedroHenrique0713+-user%3Arevive360+-user%3Astarhash-ai+-user%3AStarhash-LTDA+-user%3ASOLABS-ORG&type=pullrequests) · [in review](https://github.com/search?q=author%3APedroHenrique0713+is%3Apr+is%3Aopen+-user%3APedroHenrique0713+-user%3Arevive360+-user%3Astarhash-ai+-user%3AStarhash-LTDA+-user%3ASOLABS-ORG&type=pullrequests)
 
